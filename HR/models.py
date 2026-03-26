@@ -1,9 +1,8 @@
 from django.db import models
 from django.core.validators import MinLengthValidator, validate_email
 
-# Create your models here.
-
 class Adress(models.Model):
+    #Street adress
     door_number = models.CharField(max_length=16)
     street_name = models.CharField(max_length=125)
     postal_code = models.CharField(max_length=6, validators=[MinLengthValidator(6)])
@@ -19,12 +18,12 @@ class Person(models.Model):
     birth_date = models.DateField()
     adress = models.ForeignKey(Adress, on_delete=models.CASCADE)
     phone1 = models.CharField(max_length=16)
-    phone2 = models.CharField(max_length=16)
+    phone2 = models.CharField(max_length=16, blank=True, default="")
     email1 = models.CharField(max_length=128)
-    email2 = models.CharField(max_length=128)
+    email2 = models.CharField(max_length=128, blank=True, default="")
 
     def __Str__(self):
-        return self.first_name + " " + self.last_name
+        return f"{self.first_name} {self.last_name}"
 
 
 class Employee(models.Model):
@@ -36,14 +35,14 @@ class Employee(models.Model):
 
 
 class JobType(models.Model):
-    name = models.CharField(max_length=128)
+    name = models.CharField(max_length=256)
 
     def __Str__(self):
         return self.name
 
 
 class JobTag(models.Model):
-    name = models.CharField(max_length=128)
+    name = models.CharField(max_length=256)
 
     def __Str__(self):
         return self.name
